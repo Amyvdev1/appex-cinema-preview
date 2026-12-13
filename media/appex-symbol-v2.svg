@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" fill="none">
+  <defs>
+    <linearGradient id="left-rise" x1="17" y1="72" x2="64" y2="7" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#777AE6"/>
+      <stop offset="0.52" stop-color="#AAB8F1"/>
+      <stop offset="1" stop-color="#C9C9F5"/>
+    </linearGradient>
+    <linearGradient id="right-rise" x1="60" y1="5" x2="108" y2="77" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C9C9F5"/>
+      <stop offset="0.58" stop-color="#DDE5FB"/>
+      <stop offset="1" stop-color="#AFC4F1"/>
+    </linearGradient>
+    <linearGradient id="left-fold" x1="5" y1="91" x2="61" y2="48" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6F6FE0"/>
+      <stop offset="0.52" stop-color="#9097EA"/>
+      <stop offset="1" stop-color="#C9C9F5"/>
+    </linearGradient>
+    <linearGradient id="right-fold" x1="61" y1="48" x2="115" y2="91" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F4F7FF"/>
+      <stop offset="0.52" stop-color="#CADAF8"/>
+      <stop offset="1" stop-color="#9EB9EC"/>
+    </linearGradient>
+  </defs>
+
+  <path d="M58.7 4.2C54.4 5.5 51.8 9.2 49.5 13.1L7.5 76.6C5.3 80 6.8 83 10.9 82.4C26.2 80.3 39.2 72.9 50.1 63.7L59.2 46.9L58.7 4.2Z" fill="url(#left-rise)" stroke="#080A12" stroke-width="1.35" stroke-linejoin="round"/>
+  <path d="M61.3 4.2C65.6 5.5 68.2 9.2 70.5 13.1L112.5 76.6C114.7 80 113.2 83 109.1 82.4C93.8 80.3 80.8 72.9 69.9 63.7L60.8 46.9L61.3 4.2Z" fill="url(#right-rise)" stroke="#080A12" stroke-width="1.35" stroke-linejoin="round"/>
+  <path d="M10.9 82.4C27.1 79.9 40 72.3 50.1 63.7L59.8 47.1C57.3 65.1 50.4 80.2 38.1 88.4C27.5 95.4 13.5 97 6.4 92.2C2.1 89.2 4.8 83.5 10.9 82.4Z" fill="url(#left-fold)" stroke="#080A12" stroke-width="1.35" stroke-linejoin="round"/>
+  <path d="M109.1 82.4C92.9 79.9 80 72.3 69.9 63.7L60.2 47.1C62.7 65.1 69.6 80.2 81.9 88.4C92.5 95.4 106.5 97 113.6 92.2C117.9 89.2 115.2 83.5 109.1 82.4Z" fill="url(#right-fold)" stroke="#080A12" stroke-width="1.35" stroke-linejoin="round"/>
+</svg>

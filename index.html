@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APPEX AI · What do you want APPEX to move forward?</title>
+<meta name="description" content="One governed room for every real-estate deal. Evidence apart from claims, and a person approves every move.">
+<link rel="preload" href="media/appex-shark-poster.webp" as="image">
+<meta name="robots" content="noindex, nofollow">
+<!-- Fonts: Gambetta + General Sans, served by Fontshare's own CDN (ITF Free Font License: hosted use is allowed; the font files are NOT redistributed in this repo) -->
+<link rel="preconnect" href="https://api.fontshare.com"><link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@300,300i,400,400i&f[]=general-sans@400,500,600&display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/sections.css">
+<script>/* decide static mode before first paint to avoid a flash */
+if (matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]static/.test(location.search)) document.documentElement.classList.add('is-static');
+</script>
+</head>
+<body>
+
+<!-- ======================================================= HEADER -->
+<header class="site-header">
+  <a class="brand" href="#top"><img src="media/appex-symbol-v2.svg" width="26" height="22" alt=""><span>APPEX AI</span></a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="#strip">Platform</a><a href="#network">Network</a><a href="#how">Transaction rooms</a><a href="#pricing">Pricing</a><a href="#faq">Founding partners</a>
+  </nav>
+  <div class="site-header__actions"><a class="site-header__signin" href="#">Sign in</a><a class="btn btn--primary btn--sm" href="#pricing">Request access</a></div>
+</header>
+
+<main>
+<!-- ======================================================= SCENE 1 · HERO (pinned) -->
+<section class="hero" id="top" data-scene data-pin aria-labelledby="hero-title">
+  <div class="hero__stage">
+    <div class="hero__shark-wrap">
+      <video class="hero__shark" autoplay muted loop playsinline preload="auto" poster="media/appex-shark-poster.webp" aria-hidden="true">
+        <source src="media/appex-shark-swim-loop.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="hero__shade" aria-hidden="true"></div>
+    <div class="hero__content">
+      <p class="kicker hero__kicker">Intelligence takes form</p>
+      <h1 id="hero-title" class="hero__title" data-chars>What do you want APPEX <em>to move forward?</em></h1>
+      <form class="objective" action="#" data-objective>
+        <label class="sr-only" for="objective-input">Describe your objective</label>
+        <textarea id="objective-input" rows="2" placeholder="Describe your objective..."></textarea>
+        <span class="objective__hint">Your objective comes with you when you create an account</span>
+        <button class="objective__go" type="submit" aria-label="Start with this objective">→</button>
+      </form>
+      <ul class="chips" aria-label="Example objectives">
+        <li><button class="chip" type="button">Generate more leads</button></li>
+        <li><button class="chip" type="button">Book more showings</button></li>
+        <li><button class="chip" type="button">Launch a listing</button></li>
+        <li><button class="chip" type="button">Follow up past clients</button></li>
+        <li><button class="chip" type="button">Coordinate a closing</button></li>
+      </ul>
+    </div>
+    <p class="hero__cue" aria-hidden="true">Scroll<i></i></p>
+  </div>
+</section>
+
+<!-- particle layer: the shark dissolves into the radar (drawn by motion.js) -->
+<canvas class="drift" data-drift aria-hidden="true"></canvas>
+
+<!-- ======================================================= SCENE 2 · QUIET CONTROL -->
+<section class="strip" id="strip" data-scene aria-labelledby="strip-title">
+  <div class="wrap strip__grid scene-inner">
+    <h2 id="strip-title" class="display strip__title split beam" data-split data-reveal>Quiet control for <em>serious closings.</em></h2>
+    <ol class="strip__list" data-reveal>
+      <li style="--i:0"><span class="kicker">01 · Room</span><p>One governed record per deal: owners, documents, blockers.</p></li>
+      <li style="--i:1"><span class="kicker">02 · Evidence</span><p>Verified facts stay apart from claims, with sources attached.</p></li>
+      <li style="--i:2"><span class="kicker">03 · Approval</span><p>APPEX proposes. You approve, pause or cancel, with a receipt.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ======================================================= SCENE 3 · RADAR SCAN -->
+<section class="scan" id="scan" data-scene aria-labelledby="scan-title">
+  <div class="scan__floor" aria-hidden="true"></div>
+  <div class="wrap scan__grid scene-inner">
+    <div class="scan__copy">
+      <p class="kicker rise" data-reveal>APPEX AI Scan · Free</p>
+      <h2 id="scan-title" class="display split beam" data-split data-reveal>Your digital territory, <em>mapped before the first move.</em></h2>
+      <p class="lede rise" data-reveal>Authorize a read-only review of your public website and profiles. APPEX returns evidence, gaps and three priorities, never invented certainty.</p>
+      <div class="scan__agent rise" data-reveal>
+        <p class="kicker">Territory agent</p>
+        <p>Show me the public territory you want to understand. I inspect only the URLs you authorize and keep what I observed apart from what I could not verify.</p>
+      </div>
+      <form class="scan__form rise" action="#" data-reveal>
+        <label class="sr-only" for="scan-url">Public website URL</label>
+        <input id="scan-url" type="url" placeholder="https://yourbrokerage.com">
+        <button class="btn btn--primary" type="submit">Run preliminary scan ↗</button>
+      </form>
+      <p class="scan__consent rise" data-reveal><span aria-hidden="true"></span>I authorize APPEX to inspect only the public URLs I provide. No account access or passwords.</p>
+    </div>
+    <div class="radar" data-radar data-reveal aria-hidden="true">
+      <span class="radar__ring" style="--i:0"></span><span class="radar__ring" style="--i:1"></span><span class="radar__ring" style="--i:2"></span><span class="radar__ring" style="--i:3"></span>
+      <span class="radar__axis radar__axis--h"></span><span class="radar__axis radar__axis--v"></span>
+      <span class="radar__ticks"></span>
+      <span class="radar__sweep"></span>
+      <span class="radar__core"></span>
+      <span class="radar__blip" style="--x:31%;--y:28%;--d:0.887"><b>Page title</b></span>
+      <span class="radar__blip" style="--x:67%;--y:22%;--d:0.087"></span>
+      <span class="radar__blip" style="--x:79%;--y:48%;--d:0.239"><b>Contact path</b></span>
+      <span class="radar__blip" style="--x:61%;--y:71%;--d:0.423"></span>
+      <span class="radar__blip" style="--x:37%;--y:76%;--d:0.574"><b>Lead form</b></span>
+      <span class="radar__blip" style="--x:18%;--y:55%;--d:0.725"></span>
+      <span class="radar__blip" style="--x:47%;--y:39%;--d:0.958"></span>
+      <span class="radar__target" style="--x:70%;--y:35%;--d:0.148"><b>Priority</b></span>
+      <span class="radar__label radar__label--n">N · Website</span>
+    </div>
+  </div>
+</section>
+
+<div class="bloom" data-reveal aria-hidden="true"></div>
+
+<!-- ======================================================= SCENE 4 · NETWORK -->
+<section class="network" id="network" data-scene aria-labelledby="network-title">
+  <div class="wrap network__grid scene-inner">
+    <div class="network__copy">
+      <p class="kicker rise" data-reveal>One transaction · Six professional nodes</p>
+      <h2 id="network-title" class="display split beam" data-split data-reveal>One deal. Six professional nodes. <em>One shared operational picture.</em></h2>
+      <p class="lede rise" data-reveal>Each professional remains an independent, licensed business. APPEX connects the authorized context required to keep the same transaction moving.</p>
+    </div>
+    <figure class="constellation" data-reveal aria-label="Six professional roles around one shared deal room">
+      <svg class="constellation__lines" viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="constellation__orbit" cx="50" cy="50" r="40" pathLength="1"/>
+        <line class="constellation__line" style="--i:0" x1="50" y1="50" x2="50.00" y2="10.00" pathLength="1"/>
+        <line class="constellation__line" style="--i:1" x1="50" y1="50" x2="84.64" y2="30.00" pathLength="1"/>
+        <line class="constellation__line" style="--i:2" x1="50" y1="50" x2="84.64" y2="70.00" pathLength="1"/>
+        <line class="constellation__line" style="--i:3" x1="50" y1="50" x2="50.00" y2="90.00" pathLength="1"/>
+        <line class="constellation__line" style="--i:4" x1="50" y1="50" x2="15.36" y2="70.00" pathLength="1"/>
+        <line class="constellation__line" style="--i:5" x1="50" y1="50" x2="15.36" y2="30.00" pathLength="1"/>
+      </svg>
+      <div class="constellation__hub"><span>Shared deal room</span><small>One record</small></div>
+      <ul class="constellation__nodes">
+        <li class="node node--up" style="--i:0;--x:50.00%;--y:10.00%"><span class="node__dot"></span><span class="node__text"><small>01</small><strong>Realtor</strong><span>Client intent and representation</span></span></li>
+        <li class="node node--up node--right" style="--i:1;--x:84.64%;--y:30.00%"><span class="node__dot"></span><span class="node__text"><small>02</small><strong>Loan officer</strong><span>Financing progress</span></span></li>
+        <li class="node node--right" style="--i:2;--x:84.64%;--y:70.00%"><span class="node__dot"></span><span class="node__text"><small>03</small><strong>Mortgage broker</strong><span>Loan options and placement</span></span></li>
+        <li class="node" style="--i:3;--x:50.00%;--y:90.00%"><span class="node__dot"></span><span class="node__text"><small>04</small><strong>Insurance agent</strong><span>Coverage readiness</span></span></li>
+        <li class="node node--left" style="--i:4;--x:15.36%;--y:70.00%"><span class="node__dot"></span><span class="node__text"><small>05</small><strong>Developer</strong><span>Inventory and project context</span></span></li>
+        <li class="node node--up node--left" style="--i:5;--x:15.36%;--y:30.00%"><span class="node__dot"></span><span class="node__text"><small>06</small><strong>Title company</strong><span>Closing readiness</span></span></li>
+      </ul>
+    </figure>
+  </div>
+</section>
+
+<!-- ======================================================= SCENE 5 · HOW A DEAL MOVES (pinned) -->
+<section class="how" id="how" data-scene data-pin aria-labelledby="how-title">
+  <div class="how__stage">
+    <div class="wrap">
+      <header class="how__head">
+        <div><p class="kicker">How a deal moves</p><h2 id="how-title" class="display">Four handoffs. <em>One room keeps them.</em></h2></div>
+        <p class="lede">Every step lands in the same record, so nothing disappears into another inbox and the next person always knows what is theirs.</p>
+      </header>
+      <ol class="rail">
+        <li class="rail__step" style="--i:0"><span class="rail__num">01</span><h3>Signal received</h3><p>A message, form or referral becomes a deal signal, with its source and time kept.</p></li>
+        <li class="rail__step" style="--i:1"><span class="rail__num">02</span><h3>Evidence attached</h3><p>Documents and verified context travel with the deal. Anything unverified stays labeled.</p></li>
+        <li class="rail__step" style="--i:2"><span class="rail__num">03</span><h3>Owner assigned</h3><p>The next move goes to the right authorized professional, and only what they need is shared.</p></li>
+        <li class="rail__step" style="--i:3"><span class="rail__num">04</span><h3>Decision requested</h3><p>When a person must decide, the approval surfaces with the facts beside it.</p></li>
+      </ol>
+      <div class="ledger" aria-label="Sample deal room, illustrative data">
+        <p class="ledger__title"><span>Deal room · 2140 Bayshore Residence, Unit 1804</span><em>Sample</em></p>
+        <div class="ledger__row" style="--i:0"><span>Buyer inquiry · referral</span><span>Realtor</span><span>Source kept</span><span class="ledger__state ledger__state--logged">Logged</span></div>
+        <div class="ledger__row" style="--i:1"><span>Pre-approval letter</span><span>Loan officer</span><span>Document attached</span><span class="ledger__state ledger__state--ok">Verified</span></div>
+        <div class="ledger__row" style="--i:2"><span>Insurance binder</span><span>Insurance agent</span><span>Requested</span><span class="ledger__state ledger__state--block">Blocker</span></div>
+        <div class="ledger__row" style="--i:3"><span>Ask for the binder before Friday</span><span>You</span><span>Proposed</span><span class="ledger__state ledger__state--you">Awaiting you</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="bloom" data-reveal aria-hidden="true"></div>
+
+<!-- ======================================================= SCENE 6 · PRICING -->
+<section class="pricing" id="pricing" data-scene aria-labelledby="pricing-title">
+  <div class="wrap scene-inner">
+    <header class="section-head">
+      <div><p class="kicker rise" data-reveal>Pricing</p><h2 id="pricing-title" class="display split beam" data-split data-reveal>Choose the size of <em>your operation.</em></h2></div>
+      <p class="lede rise" data-reveal>Every plan includes governed deal rooms, evidence tracking and human approvals. Access opens by request while we onboard our first partners.</p>
+    </header>
+    <ul class="plans" data-reveal>
+      <li class="plan" style="--i:0"><h3>Scout</h3><p class="plan__desc">For a solo agent bringing the first deals into one room.</p><p class="plan__price"><sup>$</sup>97<small>/ month</small></p><dl><div><dt>Deal rooms</dt><dd>10</dd></div><div><dt>Credits</dt><dd>30</dd></div></dl><a class="btn btn--line" href="#">Request access</a></li>
+      <li class="plan" style="--i:1"><h3>Hunter</h3><p class="plan__desc">For an active agent or a small team running several closings.</p><p class="plan__price"><sup>$</sup>297<small>/ month</small></p><dl><div><dt>Deal rooms</dt><dd>50</dd></div><div><dt>Credits</dt><dd>120</dd></div></dl><a class="btn btn--line" href="#">Request access</a></li>
+      <li class="plan plan--featured" style="--i:2"><span class="plan__badge">Recommended</span><h3>APPEX AI</h3><p class="plan__desc">For a growing operation coordinating professionals every week.</p><p class="plan__price"><sup>$</sup>597<small>/ month</small></p><dl><div><dt>Deal rooms</dt><dd>200</dd></div><div><dt>Credits</dt><dd>620</dd></div></dl><a class="btn btn--primary" href="#">Request access</a></li>
+      <li class="plan" style="--i:3"><h3>Predator</h3><p class="plan__desc">For high-volume offices that need room for every transaction.</p><p class="plan__price"><sup>$</sup>1,297<small>/ month</small></p><dl><div><dt>Deal rooms</dt><dd>1,000</dd></div><div><dt>Credits</dt><dd>1,745</dd></div></dl><a class="btn btn--line" href="#">Request access</a></li>
+    </ul>
+    <p class="pricing__packs rise" data-reveal>Need more credits? Packs of $49, $99 and $199 are available on any plan.</p>
+  </div>
+</section>
+
+<!-- ======================================================= SCENE 7 · FAQ -->
+<section class="faq" id="faq" data-scene aria-labelledby="faq-title">
+  <div class="wrap faq__grid scene-inner">
+    <div><p class="kicker rise" data-reveal>Questions</p><h2 id="faq-title" class="display split" data-split data-reveal>Clear answers, <em>before you begin.</em></h2></div>
+    <div class="faq__list" data-reveal>
+      <details style="--i:0" open><summary>Does APPEX replace my licensed professionals?</summary><p>No. Each professional stays an independent, licensed business. APPEX keeps the shared deal record organized around them.</p></details>
+      <details style="--i:1"><summary>Who decides what happens next?</summary><p>You do. APPEX prepares and proposes the next step. A person approves, pauses or cancels it, and each decision keeps a receipt.</p></details>
+      <details style="--i:2"><summary>What does the free scan look at?</summary><p>Only the public website and profile URLs you authorize. It is a read-only, preliminary review that separates what it observed from what it could not verify.</p></details>
+      <details style="--i:3"><summary>What is a deal room?</summary><p>One governed record per transaction: who owns each task, which documents are in, what is blocked and what was decided.</p></details>
+      <details style="--i:4"><summary>How do I get started?</summary><p>Request access. We confirm your plan and terms with you before anything is billed.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= SCENE 8 · FINALE -->
+<section class="finale" data-scene aria-labelledby="finale-title">
+  <div class="finale__light" aria-hidden="true"></div>
+  <div class="finale__dust" aria-hidden="true"></div>
+  <div class="wrap finale__inner scene-inner">
+    <p class="kicker rise" data-reveal>The territory is visible</p>
+    <h2 id="finale-title" class="display finale__title split beam" data-split data-reveal>Choose the result. <em>Build the operation.</em></h2>
+    <p class="lede rise" data-reveal>Start with an honest scan of your territory, or pick the plan that fits your next measurable outcome.</p>
+    <div class="finale__actions rise" data-reveal><a class="btn btn--primary" href="#scan">Run APPEX AI Scan</a><a class="btn btn--line" href="#pricing">Request access</a></div>
+    <p class="finale__sign rise" data-reveal>We hunt results</p>
+  </div>
+</section>
+</main>
+
+<!-- ======================================================= FOOTER -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__cols">
+      <div><a class="brand" href="#top"><img src="media/appex-symbol-v2.svg" width="26" height="22" alt=""><span>APPEX AI</span></a><p>The operating room for serious real-estate closings. English, Español, Português.</p></div>
+      <nav aria-label="Platform"><h4>Platform</h4><a href="#strip">Deal rooms</a><a href="#network">Network</a><a href="#scan">APPEX Scan</a></nav>
+      <nav aria-label="Company"><h4>Company</h4><a href="#pricing">Pricing</a><a href="#faq">Founding partners</a><a href="#">Sign in</a></nav>
+      <nav aria-label="Legal"><h4>Legal</h4><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Security</a></nav>
+    </div>
+    <p class="wordmark beam" data-reveal aria-hidden="true">APPEX <em>AI</em></p>
+  </div>
+  <div class="site-footer__legal wrap"><span>© 2026 APPEX AI. All rights reserved.</span><span>Miami · Madrid</span></div>
+</footer>
+
+<script src="js/motion.js" defer></script>
+</body>
+</html>
