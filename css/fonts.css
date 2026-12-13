@@ -1,0 +1,6 @@
+/* Fontshare CDN faces (served by Fontshare, never committed). Gambetta 300/300i/400, General Sans 400/500. */
+@font-face{font-family:"Gambetta";font-style:normal;font-weight:300;font-display:swap;src:url(https://cdn.fontshare.com/wf/54LXI2OCUZKIGXGLIPZLVAKCWLEVCWJ5/SMBRL4FXBYZFKSDA2XRPY55FMWX246T3/XV7ESZCVQJEU7XKHJW4AOX3XECHBBT2B.woff2) format("woff2")}
+@font-face{font-family:"Gambetta";font-style:italic;font-weight:300;font-display:swap;src:url(https://cdn.fontshare.com/wf/IRIZVFO2UHI3QC7JVG4POXHIBG3CWFOL/7BTSPFB27IAXMIHAT72YQ63JRQ4RBE6G/ILBJATBRNJ556VYMTS5DDKBCKUGNCPEE.woff2) format("woff2")}
+@font-face{font-family:"Gambetta";font-style:normal;font-weight:400;font-display:swap;src:url(https://cdn.fontshare.com/wf/UZPXFLPCL3LPXEMLR5DTVJKV74OXXAV4/6OFIA3NPHGHWKE52SKZL7EQ4WH22JUMB/ODDSCHC7OZCRRQJDJV5LMJKTGF7URFO4.woff2) format("woff2")}
+@font-face{font-family:"General Sans";font-style:normal;font-weight:400;font-display:swap;src:url(https://cdn.fontshare.com/wf/MFQT7HFGCR2L5ULQTW6YXYZXXHMPKLJ3/YWQ244D6TACUX5JBKATPOW5I5MGJ3G73/7YY3ZAAE3TRV2LANYOLXNHTPHLXVWTKH.woff2) format("woff2")}
+@font-face{font-family:"General Sans";font-style:normal;font-weight:500;font-display:swap;src:url(https://cdn.fontshare.com/wf/3RZHWSNONLLWJK3RLPEKUZOMM56GO4LJ/BPDRY7AHVI3MCDXXVXTQQ76H3UXA63S3/SB2OEB6IKZPRR6JT4GFJ2TFT6HBB6AZN.woff2) format("woff2")}

@@ -1,94 +1,75 @@
 /* ==========================================================================
-   APPEX AI · Cinema · Base
-   Reset, typography, shared components (buttons, kickers) and the
-   scroll-motion primitives every scene uses. Scene-specific rules live in
-   sections.css. All motion is driven by CSS variables written by motion.js:
-     --e  scene enter progress   (0 → 1 as the scene rises into view)
-     --x  scene exit progress    (0 → 1 as the scene leaves the top)
-     --p  scene travel progress  (0 at viewport bottom → 1 past the top)
-     --pin pinned-scene progress (0 → 1 while a sticky scene is held)
-     --r  element reveal progress (0 → 1, eased)
-   Every variable defaults to its "finished" value, so with reduced motion or
-   no JavaScript the page renders complete and still.
+   APPEX AI · Cinema v2 · Base
+   Reset, type, shared components and the film layer (grain + vignette).
+   Scroll motion is driven by CSS variables written by motion.js:
+     --e   scene enter     (0 → 1 as the scene rises into view)
+     --x   scene exit      (0 → 1 as the scene leaves the top)
+     --p   scene travel    (0 at viewport bottom → 1 past the top)
+     --pin pinned progress (0 → 1 while a sticky scene is held)
+     --r   reveal          (0 → 1, eased, per [data-reveal])
+   Every variable defaults to its finished value, so without JS or with
+   reduced motion the page renders complete and still.
    ========================================================================== */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { background: var(--bg-0); color-scheme: dark; overflow-x: clip; }
+html { background: var(--bg-0); color-scheme: dark; overflow-x: clip; -webkit-text-size-adjust: 100%; }
 body {
-  background: var(--bg-0);
-  color: var(--white);
-  font: 400 var(--fs-body)/1.65 var(--font-ui);
-  -webkit-font-smoothing: antialiased;
+  background: var(--bg-0); color: var(--white);
+  font: 400 var(--fs-body)/1.62 var(--font-ui);
+  font-kerning: normal; -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; text-decoration: none; }
 button, input, textarea { font: inherit; color: inherit; }
-button { cursor: pointer; }
-img, video, canvas, svg { display: block; }
+button { cursor: pointer; background: none; border: 0; }
+img, video, canvas, svg { display: block; max-width: 100%; }
+ol, ul { list-style: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--lav); outline-offset: 3px; border-radius: 4px; }
 
-/* ---- Layout helpers ---------------------------------------------------- */
+/* ---- Film layer: fine grain and a lens vignette over everything -------- */
+body::before, body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 30; }
+body::before { background: radial-gradient(ellipse 120% 90% at 50% 45%, transparent 58%, rgba(0, 0, 0, .42) 100%); }
+body::after { background: url("../media/v2/grain.webp") 0 0 / 128px; opacity: .035; } /* no blend mode: measured 3x less scroll jank */
+
+/* ---- Layout ------------------------------------------------------------- */
 .wrap { width: min(100%, var(--maxw)); margin-inline: auto; padding-inline: var(--gutter); }
-[data-scene] { --e: 1; --x: 0; --p: .5; position: relative; overflow-x: clip; } /* clip keeps sticky pins working */
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); }
+[data-scene] { --e: 1; --x: 0; --p: .5; position: relative; overflow-x: clip; }
 [data-reveal] { --r: 1; }
 
-/* ---- Typography -------------------------------------------------------- */
-.kicker {
-  font: 500 var(--fs-kicker)/1 var(--font-ui);
-  letter-spacing: var(--track-kicker);
-  text-transform: uppercase;
-  color: var(--blue);
+/* ---- Type ----------------------------------------------------------------- */
+.label {
+  font: 500 var(--fs-label)/1.2 var(--font-ui); letter-spacing: var(--track-label);
+  text-transform: uppercase; color: var(--blue); font-variant-numeric: tabular-nums;
 }
+.label--dim { color: var(--dim); }
 .display {
-  font: 300 var(--fs-h2)/1.02 var(--font-display);
-  letter-spacing: -.022em;
-  color: var(--white);
+  font: 300 var(--fs-h2)/1.0 var(--font-display); letter-spacing: -.028em;
+  text-wrap: balance; font-optical-sizing: auto;
 }
-.display em { font-style: italic; color: var(--lav); }
-.lede { color: var(--muted); max-width: 34em; }
+.display em, .mega em { font-style: italic; color: var(--lav); letter-spacing: -.018em; }
+.mega { font: 300 var(--fs-mega)/.9 var(--font-display); letter-spacing: -.045em; }
+.lede { color: var(--muted); max-width: 33em; text-wrap: pretty; }
+.num { font-variant-numeric: tabular-nums lining-nums; }
 
-/* ---- Buttons ------------------------------------------------------------ */
+/* ---- Buttons ---------------------------------------------------------------- */
 .btn {
+  --mx: 0px; --my: 0px;
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  height: 48px; padding: 0 26px; border: 0; border-radius: var(--radius-pill);
-  font: 500 13.5px/1 var(--font-ui); letter-spacing: .01em;
-  transition: transform .4s var(--ease-film), box-shadow .4s var(--ease-film);
+  height: 48px; padding: 0 24px; border-radius: var(--radius-pill);
+  font: 500 14px/1 var(--font-ui); letter-spacing: .005em; white-space: nowrap;
+  transform: translate3d(var(--mx), var(--my), 0);
+  transition: transform .5s var(--ease-film), box-shadow .4s var(--ease-film), background-color .3s;
 }
-.btn:hover { transform: translateY(-1px); }
-.btn:focus-visible, .chip:focus-visible, summary:focus-visible { outline: 2px solid var(--lav); outline-offset: 3px; }
-.btn--primary { background: var(--pill); color: var(--navy); box-shadow: 0 12px 36px -14px var(--glow-violet); }
-.btn--primary:hover { box-shadow: 0 16px 44px -12px var(--glow-violet); }
-.btn--line { background: transparent; color: var(--white); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.btn--primary { background: var(--pill); color: var(--navy); box-shadow: 0 12px 36px -14px var(--glow-violet), inset 0 -1px 0 rgba(10, 18, 48, .18); }
+.btn--primary:hover { box-shadow: 0 18px 46px -12px var(--glow-violet), inset 0 -1px 0 rgba(10, 18, 48, .18); }
+.btn--line { color: var(--white); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.btn--line:hover { background-color: rgba(201, 194, 255, .07); }
+.btn .arrow { transition: transform .4s var(--ease-film); }
+.btn:hover .arrow { transform: translateX(3px); }
+.is-magnetic { transition-duration: .25s, .4s, .3s; }
 
-/* ---- Motion primitive: fade-rise --------------------------------------- */
-.rise {
-  opacity: var(--r);
-  transform: translate3d(0, calc((1 - var(--r)) * 48px), 0);
-}
-
-/* ---- Motion primitive: word mask reveal (motion.js splits [data-split]) -- */
-.split .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .04em .14em; margin: 0 -.04em -.14em; }
-.split .wi {
-  --k: clamp(0, calc((var(--r) * (var(--n) + 4) - var(--i)) / 4), 1);
-  display: inline-block;
-  transform: translate3d(0, calc((1 - var(--k)) * 110%), 0);
-  opacity: calc(.15 + var(--k) * .85);
-}
-
-/* ---- Motion primitive: light beam that sweeps across a heading ---------- */
-.beam { position: relative; isolation: isolate; }
-.beam::after {
-  content: ""; position: absolute; inset: -14% -8%; z-index: 1; pointer-events: none;
-  background: linear-gradient(100deg, transparent 0 45%, rgba(201, 194, 255, .26) 50%, transparent 55% 100%);
-  background-size: 300% 100%;
-  background-position: calc(100% - var(--r) * 100%) 0;
-  -webkit-mask: radial-gradient(ellipse 50% 50% at 50% 50%, #000 40%, transparent 100%);
-          mask: radial-gradient(ellipse 50% 50% at 50% 50%, #000 40%, transparent 100%);
-  mix-blend-mode: screen;
-  opacity: calc(var(--r) * (1 - var(--r)) * 4);
-}
-
-/* ---- Static mode (reduced motion, no JS, full-page renders) ------------- */
-.is-static .split .wi { transform: none; opacity: 1; }
-.is-static .beam::after { display: none; }
+/* ---- Static mode (reduced motion, ?static renders) ------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition: none !important; scroll-behavior: auto !important; }
+  .radar__sweep, .hero__media { animation: none !important; }
 }

@@ -1,78 +1,60 @@
-# APPEX AI · Cinema homepage prototype
+# APPEX AI · Cinema v2 — homepage design preview
 
-> **Design preview, not production.** Not indexed (`noindex, nofollow` + `robots.txt`). Static, dependency-free.
-> Live: https://amyvdev1.github.io/appex-cinema-preview/
->
-> - The shark video loops forever (never paused or faded, reduced motion included). `media/appex-shark-swim-loop.mp4` is the stage9 swim clip played forward then in reverse, so the loop point has no jump.
-> - Fonts (Gambetta, General Sans) load from Fontshare's CDN. Their ITF Free Font License allows hosted use on your own site but forbids redistributing the font files (including in public repositories), so they are intentionally not committed.
-> - `tools/` and `fonts/` mentioned below exist only in the local working copy and are not in this repo.
+> Design preview, not production. Not indexed (`noindex` + robots.txt). Sample data only.
+> Live preview: https://amyvdev1.github.io/appex-cinema-preview/
 
+This is v1 Cinema (the approved full-screen particle shark, Iris serif with the lavender italic, the bottom glow, the radar with its red target, the six-node network, the finale), taken further on two fronts: **art direction** (it should not read as an AI template) and **performance** (measured, not assumed).
 
-A static, dependency-free prototype for porting into `apps/web` (Next.js). It is dark throughout and
-scroll-driven. The shark is the protagonist. From Smoked Iris it keeps only the serif headline (Gambetta,
-lavender italic) and the bottom illumination.
+## 1 · De-AI audit of v1 (what read as a template)
 
-## Files
+1. **One reveal everywhere.** Every heading used the same word-mask rise plus the same light-beam sweep.
+2. **One glow everywhere.** The same violet radial sat behind every section, so nothing was lit on purpose.
+3. **Everything symmetric.** Each section was either centered or a 50/50 split, all in the same order.
+4. **The stock SaaS stack.** Numbered steps, then four pricing cards, then an accordion FAQ.
+5. **Generic chips.** Round pills with a glowing dot, the default chip of AI landing pages.
+6. **Even rhythm.** Every section had the same padding and the same heading size, so the page had no beats.
+7. **Too clean.** Perfect gradients with no grain, no lens and no real photography, so it looked rendered.
+8. **Stock microcopy.** "Governed", "operational", "never invented certainty": abstract nouns where a person would say what happens.
 
-```
-index.html           semantic markup, one <section data-scene> per scene, in page order
-css/tokens.css       colors, type, spacing, radius, motion tokens (the only place hex values live)
-css/base.css         reset, type, buttons, motion primitives (.rise, .split, .beam), static mode
-css/sections.css     one commented block per scene: header, hero, strip, scan, bloom, network,
-                     how, pricing, faq, finale, footer, then static mode and responsive rules
-js/motion.js         ~200 lines: text splitting, scroll-progress helper, shark→radar particle canvas
-media/               appex-shark-swim-loop.mp4 (stage9 shark clip, forward + reverse loop), poster, logo
-fonts/               local Fontshare files (Gambetta display, General Sans UI)
-tools/render.mjs     screenshots (fold in motion mode; full pages in ?static mode)
-tools/record.mjs     frame-by-frame film: scroll → seek video → motion.update() → pin CSS clocks → shot
-tools/rm-check.mjs   reduced-motion check
-```
+## 2 · What changed, scene by scene
 
-## How motion works (one idea)
+Each scene now has **one transition of its own**, so the page doesn't repeat a trick.
 
-`motion.js` reads element rectangles once per animation frame and writes CSS variables. All visual
-change is CSS `calc()` over those variables. The state depends only on the scroll position, so it is
-deterministic and frame-renderable.
-
-| attribute | variables written | meaning |
+| Scene | Composition | Transition |
 |---|---|---|
-| `data-scene` | `--e` `--x` `--p` | enter 0→1, exit 0→1 (fade-through-black), travel 0→1 (parallax, target lock) |
-| `data-pin` | `--pin` | progress while a 200vh/300vh scene holds a sticky 100vh stage |
-| `data-reveal` | `--r` | eased reveal of one element (0 at 92% of the viewport, 1 forty percent later) |
-| `data-split` | wraps words as `.w > .wi` with `--i`, `--n` | word-mask reveal staggered from `--r` |
-| `data-chars` | wraps characters as `.ch` with `--i` | hero headline intro (CSS keyframes, on load) |
-| `data-drift` | canvas | shark dissolves into particles that land on the radar |
+| 1 Hero | Kept as approved: the full-bleed looping shark, Iris serif, glow. New: one anamorphic streak on the glow horizon, a kicker set between hairlines, crafted suggestion chips (serif *Try*, roman numerals, squared corners), a cursor-reactive light in the objective box, a magnetic arrow | A veil lifts and the letters rise, gated on the serif loading (so the layout never shifts). On scroll the copy lifts into blur, the shark pushes in, and the particles hand off to the radar |
+| 2 Quiet control | Editorial statement in 150 px type, its second line indented on the 12-column grid. The three principles start at column 4, deliberately off-axis | Split slide: the two lines arrive from opposite sides |
+| 3 Scan | Copy on the left; a graded Miami waterfront still bleeds off the right edge behind the radar (letterboxed, masked into the dark) | Aperture and focus pull: the frame opens from a slit and the title sharpens from blur. The red target locks with a short streak |
+| 4 Network | Mirrored (constellation left, copy right) over an outline italic "6" | Draw and wipe: the six lines draw out and the title is wiped on |
+| 5 Interlude (new) | A 2.39:1 film still of the bayfront at night, with a one-line caption | The letterbox opens and the image drifts in a slow Ken Burns |
+| 6 How a deal moves | Split screen: a vertical rail with four steps on the left, a timestamped deal room on the right | Pinned write-on: the steps fill with light and the room writes itself line by line |
+| 7 Pricing | Ruled ledger table instead of four cards. APPEX AI is the single hero row. Tabular numerals; credit packs as a footnote | Ruled: hairlines draw across, then the rows settle |
+| 8 Questions | Editorial Q&A spread (number, question, answer side by side), all open, no accordion | Quiet cut (opacity only) |
+| 9 Finale | Bookend to scene 2: oversized two-line type with the second line indented. The manta glides through the dawn light | Dawn: the light rises and the lines rise in turn |
 
-Inline `style="--i:n"` / `--x/--y` attributes are data, not styling. In React, pass them as `style={{'--i': n}}`.
-Every variable defaults to its finished value. With `prefers-reduced-motion`, without JS, or with `?static`,
-`<html class="is-static">` removes the pins and the canvas and pauses the video, and the page renders complete.
+Texture: a fine grain tile (5 KB) and a lens vignette over the whole page, with no blend mode (a blend mode measured 3× more scroll jank). Imagery: APPEX's own Miami waterfront and bayfront stills plus the manta film, all graded navy/violet. No people.
 
-## Porting map (Next.js)
+Copy is shorter and concrete ("What is verified sits apart from what is only claimed", "Nothing is billed until we confirm your plan and terms with you"). It stays claim-safe: no AI calling, voice, avatars, auto-posting, live integrations, uptime or seat claims.
 
-- `tokens.css` → `globals.css :root` or a Tailwind theme extension.
-- `base.css` and `sections.css` → a CSS module per component (`Hero.module.css`, etc.). The block comments mark the cut lines.
-- `motion.js` → one `useScrollScenes()` hook in a client `<MotionProvider>`. Keep the split helpers as
-  small components (`<SplitWords>`, `<SplitChars>`). `drawDrift` → `<SharkDrift>` client component.
-- Sections → `SiteHeader`, `HeroCommand` (keep stage9 `HeroMedia`'s desktop/reduced-motion video gating),
-  `QuietControl`, `ApexScan` (wire the existing submit/report logic into this markup), `TransactionNetwork`,
-  `DealRail`, `Pricing`, `Faq`, `Finale`, `SiteFooter`.
-- Copy lives inline here. Move it into the i18n copy files (EN/ES/PT) when porting.
+## 3 · Performance
 
-## Scenes and transitions
+- **Video.** The shark loop is AV1 (1.9 MB), with an H.264 fallback (2.2 MB, down from 6.1 MB in v1). The contrast/brightness grade is baked into the frames, so there's no CSS filter on a full-screen video. A responsive AVIF poster (13 KB mobile / 42 KB desktop) is the LCP image, preloaded with `fetchpriority=high`. `preload="metadata"`. The loop is attached by an inline script right after the element. On Save-Data only the poster loads. **Nothing ever pauses the shark**, and reduced motion included, it keeps looping.
+- **Images.** AVIF with a WebP fallback, `srcset`/`sizes`, explicit width/height, lazy below the fold. The manta film loads only when you get within 800 px.
+- **Fonts.** Fontshare CDN with preconnect. Only Gambetta 300 / 300 italic / 400 and General Sans 400 / 500, with `font-display: swap`; the two hero faces are preloaded. No font files in this repo (the Fontshare licence forbids redistribution).
+- **CSS.** All of it (~37 KB, ~9 KB gzipped) is inlined at build time, so first paint needs zero extra requests. The readable sources stay in `css/`.
+- **JS.** One ES module (`js/motion.js`, ~13 KB): layout is measured once and cached, each scroll frame is pure math in one requestAnimationFrame, only changed CSS variables are written, listeners are passive, and `will-change` is applied only while scrolling. The particle canvas draws only while the hand-off is on screen.
+- **Layout.** The hero intro waits for the serif, so the swap never moves anything (CLS 0).
 
-1. **Hero (pinned):** the shark fades up from black. The headline letters rise out of blur one at a time, then the
-   objective box and chips follow. On scroll, the copy lifts, blurs and fades, the shark pushes in, the bottom
-   illumination swells and the stage darkens.
-2. **Hand-off:** the shark video fades into a particle cloud sampled from the shark's own pixels. The particles
-   stream on curved paths into the radar and land on its rings and blips.
-3. **Quiet control:** word-mask title with a light beam. Three hairlines draw left to right and the copy rises after them.
-4. **Scan:** the rings expand in sequence and the axes draw. The sweep lights each blip as it passes, the red
-   target locks at mid-scene with a converging reticle, and the radar drifts in parallax.
-5. **Bloom divider:** a hairline grows from the centre with a violet flash.
-6. **Network:** the orbit traces itself, six lines draw from the hub one by one, the nodes ignite with halos and the hub blooms.
-7. **How (pinned):** one line of light travels the rail. The stations ignite in turn and each writes its line into the ledger.
-8. **Pricing:** plans cascade upward. The recommended plan has a rim light and a violet halo.
-9. **FAQ:** rows cascade in.
-10. **Finale:** violet dawn light rises from below with drifting dust and a word-by-word title.
-11. **Footer:** the wordmark tightens its tracking as it reveals, lit from below.
-Every scene fades through black on exit, and the header gains a smoked bar after 240px.
+## 4 · Structure
+
+```
+index.html          markup, one commented block per scene (built: CSS inlined)
+css/fonts.css       Fontshare CDN @font-face (remote URLs only)
+css/tokens.css      color, type, grid, motion tokens
+css/base.css        reset, type, buttons, film layer
+css/sections.css    one block per scene, each naming its transition
+js/motion.js        scroll motion, particle hand-off, interactions
+media/v2/           graded posters, stills, loops (AVIF/WebP/AV1/H.264)
+```
+
+The CSS variables are `--e` (enter), `--x` (exit), `--p` (travel), `--pin` (pinned progress) and `--r` (reveal). Each one defaults to its finished value, so the page is complete without JS and under `prefers-reduced-motion` (where the shark keeps looping).

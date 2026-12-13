@@ -1,54 +1,51 @@
 /* ==========================================================================
-   APPEX AI · Cinema · Design tokens
-   The single source of truth for color, type, spacing, radius and motion.
-   Port: these map 1:1 to CSS variables / Tailwind theme extensions.
+   APPEX AI · Cinema v2 · Design tokens
+   Single source of truth for color, type, spacing and motion.
    ========================================================================== */
 :root {
-  /* --- Color: darkness ------------------------------------------------- */
-  --bg-0: #04060C;          /* page base, near-black with a blue cast      */
-  --bg-1: #070B18;          /* raised scene floor                          */
-  --bg-2: #0B1126;          /* card surface                                */
-  --navy: #0A1230;          /* deep navy (text on light pills)             */
+  /* --- Darkness ---------------------------------------------------------- */
+  --bg-0: #04060C;          /* page base, near-black with a blue cast        */
+  --bg-1: #070B18;          /* raised floor                                  */
+  --bg-2: #0B1126;          /* surfaces                                      */
+  --navy: #0A1230;          /* text on light pills                           */
 
-  /* --- Color: light ---------------------------------------------------- */
-  --white: #F5F6FF;         /* primary text                                */
-  --muted: #A3ACCB;         /* secondary text (AA on bg-0: 8.6:1)          */
-  --dim: #6B7497;           /* tertiary labels (AA large on bg-0)          */
-  --lav: #C9C2FF;           /* italic phrases, accents                     */
-  --violet: #6D5CFF;        /* core APPEX violet light                     */
-  --violet-2: #8B7BFF;      /* softer violet                               */
-  --blue: #8FB4FF;          /* signal blue (kickers, radar labels)         */
-  --signal-red: #FF4D5E;    /* radar target only                           */
+  /* --- Light -------------------------------------------------------------- */
+  --white: #F5F6FF;         /* primary text                                  */
+  --muted: #A3ACCB;         /* secondary text   (8.6:1 on bg-0)              */
+  --dim: #8890B2;           /* tertiary labels  (6.0:1 on bg-0, AA)          */
+  --lav: #C9C2FF;           /* italic phrases                                */
+  --violet: #6D5CFF;        /* core APPEX violet                             */
+  --violet-2: #8B7BFF;
+  --blue: #8FB4FF;          /* signal blue: labels, radar                    */
+  --signal-red: #FF4D5E;    /* radar target only                             */
 
-  --line: rgba(190, 196, 255, .12);      /* hairlines                     */
+  --line: rgba(190, 196, 255, .12);
   --line-strong: rgba(201, 194, 255, .28);
   --glow-violet: rgba(109, 92, 255, .55);
-  --glow-lav: rgba(201, 194, 255, .35);
-
-  /* Logo gradient, used for primary pills and the wordmark rim */
   --pill: linear-gradient(135deg, #FFFFFF 0%, #EEF1FF 40%, #DDE5FB 64%, #C9C9F5 86%, #AAB8F1 100%);
 
-  /* --- Type ------------------------------------------------------------ */
-  --font-display: "Gambetta", "Zodiak", Georgia, serif;   /* serif from Smoked Iris */
-  --font-ui: "General Sans", "Switzer", system-ui, sans-serif;
-  --fs-hero: clamp(44px, 6.4vw, 96px);
-  --fs-h2: clamp(40px, 5vw, 76px);
-  --fs-h3: clamp(22px, 1.8vw, 28px);
+  /* --- Type ----------------------------------------------------------------
+     Gambetta 300 / 300 italic / 400 and General Sans 400 / 500 only.       */
+  --font-display: "Gambetta", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-ui: "General Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-mega: clamp(56px, 10.4vw, 168px);   /* editorial moments              */
+  --fs-hero: clamp(42px, 6.1vw, 92px);
+  --fs-h2: clamp(38px, 4.6vw, 70px);
+  --fs-h3: clamp(21px, 1.7vw, 26px);
   --fs-body: 16px;
-  --fs-small: 13.5px;
-  --fs-kicker: 11px;
-  --track-kicker: .28em;
+  --fs-label: 11px;
+  --track-label: .2em;
 
-  /* --- Space & shape ---------------------------------------------------- */
+  /* --- Grid & space --------------------------------------------------------
+     A 12-column grid; scenes break it on purpose, never by accident.        */
   --gutter: clamp(20px, 4.2vw, 64px);
-  --maxw: 1320px;
-  --scene-pad: clamp(120px, 16vh, 200px);
+  --col-gap: clamp(16px, 2vw, 32px);
+  --maxw: 1360px;
   --radius-s: 12px;
-  --radius-m: 20px;
+  --radius-m: 18px;
   --radius-pill: 999px;
 
-  /* --- Motion ----------------------------------------------------------- */
+  /* --- Motion -------------------------------------------------------------- */
   --ease-film: cubic-bezier(.16, 1, .3, 1);
-  --dur-intro: 1400ms;
-  --sweep-period: 6s;       /* radar revolution                            */
+  --sweep-period: 6s;       /* radar revolution                              */
 }
