@@ -45,7 +45,24 @@ Copy is shorter and concrete ("What is verified sits apart from what is only cla
 - **JS.** One ES module (`js/motion.js`, ~13 KB): layout is measured once and cached, each scroll frame is pure math in one requestAnimationFrame, only changed CSS variables are written, listeners are passive, and `will-change` is applied only while scrolling. The particle canvas draws only while the hand-off is on screen.
 - **Layout.** The hero intro waits for the serif, so the swap never moves anything (CLS 0).
 
-## 4 · Structure
+## 4 · Click-through preview flows (static, no real auth, no payments)
+
+| Page | Reached from | Leads to |
+|---|---|---|
+| `setup.html` · Create your account | Hero objective submit (`?objective=`), every "Request access", tier buttons (`?plan=scout\|hunter\|appex\|predator`) | Continue with Google / phone number / GitHub / email → `verify.html` |
+| `verify.html` · Check your email | setup | `received.html` |
+| `received.html` · Request received, founding partner review | verify | Homepage, sign in |
+| `signin.html` · Return to the operation | Header and footer "Sign in" | `forgot.html` |
+| `forgot.html` · Recover access safely | sign in | `reset.html` |
+| `reset.html` · Set a new password | forgot | sign in |
+
+- **Objective and plan travel together.** `js/pages.js` carries `?objective=` and `?plan=` from page to page, and writes them only with `.value` / `.textContent`, never as HTML. The hero's old hint line now lives on the setup page, next to the editable objective.
+- **Pricing tiers light up.** Hovering, focusing or clicking a tier gives it the hero's bottom glow and a border light, and the other tiers step back. A click keeps the tier selected (`aria-pressed`). This is CSS `:has()` plus three lines of JS, and it is still under reduced motion.
+- **Page changes are animated.** Pages fade with cross-document View Transitions (CSS only, switched off under reduced motion).
+- **Shared styles.** The pages share `tokens.css` and `base.css` with the homepage, plus `css/pages.css`.
+- **Labels and claims.** Everything is labeled as a preview, with no people images and no payment or seat language.
+
+## 5 · Structure
 
 ```
 index.html          markup, one commented block per scene (built: CSS inlined)
@@ -53,7 +70,10 @@ css/fonts.css       Fontshare CDN @font-face (remote URLs only)
 css/tokens.css      color, type, grid, motion tokens
 css/base.css        reset, type, buttons, film layer
 css/sections.css    one block per scene, each naming its transition
+css/pages.css       setup / sign-in / recovery / verify / received screens
 js/motion.js        scroll motion, particle hand-off, interactions
+js/pages.js         preview flow: carries objective + plan, safe text only
+*.html              index + six preview pages
 media/v2/           graded posters, stills, loops (AVIF/WebP/AV1/H.264)
 ```
 

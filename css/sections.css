@@ -14,8 +14,6 @@
    ========================================================================== */
 
 /* ---- HEADER · transparent over the shark, smoked bar once you scroll ---- */
-.skip { position: absolute; left: 12px; top: -64px; z-index: 40; padding: 12px 18px; border-radius: var(--radius-pill); background: var(--pill); color: var(--navy); font: 500 14px/1 var(--font-ui); }
-.skip:focus { top: 12px; }
 .site-header {
   position: fixed; inset: 0 0 auto; z-index: 20;
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
@@ -122,9 +120,8 @@
   opacity: var(--lit); transition: opacity .6s;
 }
 .objective:focus-within { border-color: rgba(201, 194, 255, .6); box-shadow: 0 0 0 6px rgba(109, 92, 255, .16), 0 40px 90px -40px rgba(0, 0, 0, .9); }
-.objective textarea { position: relative; z-index: 1; width: 100%; height: 56px; background: none; border: 0; outline: 0; resize: none; font-size: 15.5px; line-height: 1.5; }
+.objective textarea { position: relative; z-index: 1; width: calc(100% - 56px); height: 88px; background: none; border: 0; outline: 0; resize: none; font-size: 15.5px; line-height: 1.5; }
 .objective textarea::placeholder { color: rgba(245, 246, 255, .82); opacity: 1; }
-.objective__hint { position: absolute; left: 20px; bottom: 23px; font: 500 10.5px/1 var(--font-ui); letter-spacing: .16em; text-transform: uppercase; color: #C3CAE8; }
 .objective__go {
   --mx: 0px; --my: 0px;
   position: absolute; right: 14px; bottom: 14px; z-index: 1; width: 44px; height: 44px; border-radius: var(--radius-s);
@@ -380,10 +377,30 @@
 }
 .plan--hero::before { left: 8%; right: 30%; background: linear-gradient(90deg, transparent, #fff, transparent); box-shadow: 0 0 16px rgba(201, 194, 255, .9); }
 .plan--hero + .plan::before { display: none; }
+.plan--hero > .plan__pick ~ * { z-index: 1; }
 .plan--hero .label { display: block; margin-bottom: 10px; color: var(--lav); }
 .plan--hero h3 { font-size: 36px; }
 .plan--hero .plan__price { font-size: 58px; }
 .plan--hero .plan__cell { color: var(--white); }
+/* tier light: hover, focus or a click lights one tier with the hero's bottom
+   illumination; the others step back. A click keeps it (aria-pressed).     */
+.plan__pick { position: absolute; inset: 0 calc(-1 * clamp(16px, 2vw, 28px)); z-index: 0; border-radius: var(--radius-m); cursor: pointer; }
+.plan__pick:focus-visible { outline-offset: -2px; }
+.plan > :not(.plan__pick) { position: relative; z-index: 1; pointer-events: none; }
+.plan > .btn { pointer-events: auto; }
+.plan::after {
+  content: ""; position: absolute; inset: 0 calc(-1 * clamp(16px, 2vw, 28px)); z-index: 0; pointer-events: none; border-radius: var(--radius-m);
+  background: radial-gradient(ellipse 60% 110% at 50% 135%, rgba(201, 194, 255, .30), rgba(109, 92, 255, .16) 45%, transparent 72%), radial-gradient(ellipse 34% 60% at 50% 120%, rgba(143, 180, 255, .22), transparent 70%);
+  box-shadow: inset 0 0 0 1px rgba(201, 194, 255, .42), inset 0 -1px 0 rgba(170, 196, 255, .9), 0 34px 90px -46px rgba(109, 92, 255, .9);
+  opacity: 0; transition: opacity .5s var(--ease-film);
+}
+.plan--hero::after { inset: 0; }
+.plan--hero .plan__pick { inset: 0; }
+.plan { transition: opacity .45s var(--ease-film); }
+.plan:hover::after, .plan:has(:focus-visible)::after, .plan:has(.plan__pick[aria-pressed="true"])::after { opacity: 1; }
+.plans:has(.plan:hover) .plan:not(:hover),
+.plans:has(:focus-visible) .plan:not(:has(:focus-visible)):not(:hover),
+.plans:has([aria-pressed="true"]):not(:has(.plan:hover)):not(:has(:focus-visible)) .plan:not(:has([aria-pressed="true"])) { opacity: .62; }
 .ledger__foot { display: grid; grid-template-columns: minmax(0, 2.6fr) minmax(0, 2fr) minmax(0, 3fr); gap: var(--col-gap); align-items: baseline; margin-top: 4px; padding-top: 22px; border-top: 1px solid var(--line-strong); font-size: 14px; color: var(--muted); }
 .ledger__foot .num { font: 300 22px/1 var(--font-display); color: var(--white); }
 
@@ -469,7 +486,7 @@
 }
 @media (max-width: 760px) {
   .site-header { padding: 16px 20px; }
-  .site-header__signin, .objective__hint, .radar__blip b, .radar__label, .hero__cue, .tray__label { display: none; }
+  .site-header__signin, .radar__blip b, .radar__label, .hero__cue, .tray__label { display: none; }
   .hero__shark-wrap { --zoom: 2.1; }
   .hero__media { object-fit: contain; object-position: 50% 40%; -webkit-mask: linear-gradient(180deg, transparent 31%, #000 37%, #000 50%, transparent 56%); mask: linear-gradient(180deg, transparent 31%, #000 37%, #000 50%, transparent 56%); }
   .hero__title { margin: 18px 0 28px; }

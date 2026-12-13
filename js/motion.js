@@ -51,7 +51,12 @@ chips.forEach((chip) => {
     objective.focus();
   });
 });
-$$("form").forEach((f) => f.addEventListener("submit", (e) => e.preventDefault()));
+$$(".scan__form").forEach((f) => f.addEventListener("submit", (e) => e.preventDefault()));
+// the hero form submits natively to setup.html?objective=…; Enter submits, Shift+Enter breaks a line
+objective.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); objective.form.requestSubmit(); } });
+// pricing: a click keeps one tier lit until another is picked
+const picks = $$(".plan__pick");
+picks.forEach((b) => b.addEventListener("click", () => picks.forEach((o) => o.setAttribute("aria-pressed", String(o === b)))));
 
 if (finePointer && !isStatic) {
   // cursor light on the objective box

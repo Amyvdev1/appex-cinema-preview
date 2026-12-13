@@ -30,6 +30,10 @@ body::before, body::after { content: ""; position: fixed; inset: 0; pointer-even
 body::before { background: radial-gradient(ellipse 120% 90% at 50% 45%, transparent 58%, rgba(0, 0, 0, .42) 100%); }
 body::after { background: url("../media/v2/grain.webp") 0 0 / 128px; opacity: .035; } /* no blend mode: measured 3x less scroll jank */
 
+/* ---- Skip link ---- */
+.skip { position: absolute; left: 12px; top: -64px; z-index: 40; padding: 12px 18px; border-radius: var(--radius-pill); background: var(--pill); color: var(--navy); font: 500 14px/1 var(--font-ui); }
+.skip:focus { top: 12px; }
+
 /* ---- Layout ------------------------------------------------------------- */
 .wrap { width: min(100%, var(--maxw)); margin-inline: auto; padding-inline: var(--gutter); }
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); }
@@ -73,3 +77,11 @@ body::after { background: url("../media/v2/grain.webp") 0 0 / 128px; opacity: .0
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition: none !important; scroll-behavior: auto !important; }
   .radar__sweep, .hero__media { animation: none !important; }
 }
+
+/* ---- Page-to-page transition (cross-document View Transitions, no JS) --- */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-out .32s cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: vt-in .7s var(--ease-film) both; }
+@keyframes vt-out { to { opacity: 0; filter: blur(6px); } }
+@keyframes vt-in { from { opacity: 0; transform: translate3d(0, 10px, 0); } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
