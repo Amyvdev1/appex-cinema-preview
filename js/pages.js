@@ -1,5 +1,5 @@
 /* ==========================================================================
-   APPEX AI · Cinema v2 · pages.js  (static preview flow, no dependencies)
+   APPEX AI · Cinema v2 · pages.js  (account flow, no dependencies)
    Carries ?objective= and ?plan= from page to page. Anything that came from
    the URL is written with .value / .textContent only, never as HTML.
    Nothing here authenticates, stores data or takes a payment.
@@ -45,7 +45,7 @@ function withState(href, extra = {}) {
 function carry() { $$("a[data-carry]").forEach((a) => { a.href = withState(a.dataset.carry); }); }
 carry();
 
-/* forms: data-next goes to the next screen; data-preview just explains */
+/* forms: data-next goes to the next screen; a form without data-next just explains */
 $$("form").forEach((f) => f.addEventListener("submit", (e) => {
   e.preventDefault();
   if (f.dataset.match) {                                         // reset password
