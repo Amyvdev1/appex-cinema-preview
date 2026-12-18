@@ -116,6 +116,7 @@ if (manta && !(navigator.connection && navigator.connection.saveData)) {
 /* ---------- 5 · scroll motion ------------------------------------------- */
 const scenes = $$("[data-scene]");
 const reveals = $$("[data-reveal]");
+const footer = $(".site-footer");
 const hero = $(".hero");
 const scan = $(".scan");
 const radar = $("[data-radar]");
@@ -139,6 +140,7 @@ function measure() {
     radar: { top: docTop(radar), left: docLeft(radar), size: radar.offsetWidth },
     blips: blipEls.map((b) => [parseFloat(b.style.getPropertyValue("--x")) / 100, parseFloat(b.style.getPropertyValue("--y")) / 100]),
     scanIdx: scenes.indexOf(scan),
+    footer: footer ? docTop(footer) : 0,
     fit: { cover: cs.objectFit !== "contain", pos: cs.objectPosition.split(" ").map(parseFloat), zoom: parseFloat(getComputedStyle(video.parentElement.parentElement.querySelector(".hero__shark-wrap") || video.parentElement).getPropertyValue("--zoom")) || 1 },
   };
 }
@@ -180,7 +182,7 @@ function drawDrift(t, pin, rx, ry, R, sharkAlpha) {
   if (canvas.width !== Math.round(vw * dpr) || canvas.height !== Math.round(vh * dpr)) { canvas.width = Math.round(vw * dpr); canvas.height = Math.round(vh * dpr); }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, vw, vh);
-  const scale = (1.02 + pin * .16) * L.fit.zoom;
+  const scale = (1.12 + pin * .18) * L.fit.zoom;
   const cx = rx + R / 2, cy = ry + R / 2;
   ctx.globalCompositeOperation = "lighter";
   for (const p of particles) {
@@ -214,6 +216,7 @@ function update() {
     if (s.pin && s.h > vh * 1.05) { const pin = clamp(-top / (s.h - vh)); put(s.el, "--pin", pin.toFixed(4)); if (s.el === hero) heroPin = pin; }
     if (i === L.scanIdx) scanP = p;
   });
+  if (L.footer) put(footer, "--wm", easeOut(clamp((vh - (L.footer - sy)) / (vh * .8))).toFixed(3));
   for (const r of L.reveals) {
     const top = r.top - sy;
     if (top > vh * 1.2 && last.get(r.el)?.["--r"] === "0.000") continue;   // far below and already hidden
@@ -246,3 +249,46 @@ if (!isStatic) {
   window.__motion = { update, measure };    /* used by tools/record.mjs */
 }
 keepPlaying();
+
+
+/* ---------- 7 · network constellation: hover/focus, pin on click/tap --- */
+(() => {
+  const fig = $("[data-constellation]");
+  if (!fig) return;
+  const nodes = $$("[data-node]", fig);
+  const hub = $("[data-hub]", fig);
+  const live = $("[data-live]", fig);
+  const roleEl = $("[data-hub-role]", fig), descEl = $("[data-hub-desc]", fig);
+  const rRole = $("[data-readout-role]", fig), rDesc = $("[data-readout-desc]", fig);
+  let pinned = null, hover = null;
+  const paint = () => {
+    const cur = hover !== null ? hover : pinned;
+    nodes.forEach((b, i) => {
+      b.closest(".node").classList.toggle("is-on", i === cur);
+      b.closest(".node").classList.toggle("is-pinned", i === pinned);
+      b.setAttribute("aria-pressed", String(i === pinned));
+    });
+    if (cur === null) {
+      delete fig.dataset.active; fig.classList.remove("is-role");
+      rRole.textContent = "Six roles, one shared record"; rDesc.textContent = "Choose a role to see what stays in the shared record for it.";
+    } else {
+      const b = nodes[cur];
+      fig.dataset.active = String(cur); fig.classList.add("is-role");
+      roleEl.textContent = rRole.textContent = b.dataset.role;
+      descEl.textContent = rDesc.textContent = b.dataset.desc;
+    }
+  };
+  nodes.forEach((b, i) => {
+    b.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { hover = i; paint(); } });
+    b.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { hover = null; paint(); } });
+    b.addEventListener("focus", () => { if (b.matches(":focus-visible")) { hover = i; paint(); } });
+    b.addEventListener("blur", () => { hover = null; paint(); });
+    b.addEventListener("click", () => {
+      pinned = pinned === i ? null : i; hover = null; paint();
+      live.textContent = pinned === null ? "Selection cleared. Shared deal room, one record." : b.dataset.role + ": " + b.dataset.desc;
+    });
+  });
+  fig.addEventListener("pointerleave", () => { hover = null; paint(); });
+  hub.addEventListener("click", () => { pinned = null; hover = null; paint(); live.textContent = "Selection cleared. Shared deal room, one record."; });
+  fig.addEventListener("keydown", (e) => { if (e.key === "Escape") { pinned = null; hover = null; paint(); } });
+})();

@@ -46,8 +46,8 @@
   position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; isolation: isolate;
   display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; background: var(--bg-0);
 }
-.hero__shark-wrap { position: absolute; inset: 0; z-index: -3; opacity: .72; transform: scale(calc((1.02 + var(--pin) * .16) * var(--zoom, 1))); }
-.hero__media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%; } /* grade baked into the media; the wrap carries the opacity so the opaque video fully covers its poster */
+.hero__shark-wrap { position: absolute; inset: 0; z-index: -3; opacity: .86; transform: scale(calc((1.12 + var(--pin) * .18) * var(--zoom, 1))); }
+.hero__media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 44%; } /* grade baked into the media; the wrap carries the opacity so the opaque video fully covers its poster */
 .hero__stage::after { /* intro veil: covers, never replaces, the poster */
   content: ""; position: absolute; inset: 0; z-index: -1; background: var(--bg-0); pointer-events: none;
   opacity: 0; animation: veil 2.2s var(--ease-film) both;
@@ -454,7 +454,7 @@
 .finale__sign { margin-top: clamp(80px, 12vh, 130px); letter-spacing: .36em; }
 
 /* ---- FOOTER · the wordmark, lit from below ------------------------------- */
-.site-footer { position: relative; padding-top: 96px; border-top: 1px solid var(--line); overflow: hidden; isolation: isolate; }
+.site-footer { --wm: 1; position: relative; padding-top: 96px; border-top: 1px solid var(--line); overflow: hidden; isolation: isolate; }
 .site-footer::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 70%; pointer-events: none; z-index: -1; background: radial-gradient(ellipse 50% 60% at 50% 110%, rgba(109, 92, 255, .28), transparent 70%); }
 .site-footer__cols { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 56px; border-bottom: 1px solid var(--line); }
 .site-footer__cols > div > p { max-width: 20em; margin-top: 16px; font-size: 14px; color: var(--muted); }
@@ -499,8 +499,8 @@
 @media (max-width: 760px) {
   .site-header { padding: 16px 20px; }
   .site-header__signin, .radar__blip b, .radar__label, .hero__cue, .tray__label { display: none; }
-  .hero__shark-wrap { --zoom: 2.1; }
-  .hero__media { object-fit: contain; object-position: 50% 40%; -webkit-mask: linear-gradient(180deg, transparent 31%, #000 37%, #000 50%, transparent 56%); mask: linear-gradient(180deg, transparent 31%, #000 37%, #000 50%, transparent 56%); }
+  .hero__shark-wrap { --zoom: 2.35; }
+  .hero__media { object-fit: contain; object-position: 50% 40%; -webkit-mask: linear-gradient(180deg, transparent 25%, #000 32%, #000 55%, transparent 63%); mask: linear-gradient(180deg, transparent 25%, #000 32%, #000 55%, transparent 63%); }
   .hero__title { margin: 18px 0 28px; }
   .hero__flare { top: 84%; }
   .objective { height: 120px; }
@@ -544,4 +544,243 @@
   .site-footer__cols { grid-template-columns: 1fr 1fr; }
   .site-footer__cols > div { grid-column: 1 / -1; }
   .site-footer__legal { flex-direction: column; gap: 8px; }
+}
+
+/* ==========================================================================
+   FINAL · added transitions
+   Everything below rides on the same scroll variables (--r, --e, --p, --pin,
+   --sy) that motion.js already writes, or on load/hover animations that use
+   only transform, opacity, filter and clip-path. Reduced motion neutralises it.
+   ========================================================================== */
+
+/* ---- Header & nav ---------------------------------------------------------- */
+.site-header::before { transition: opacity .5s linear; }
+.brand { animation: hdr-in .9s .05s var(--ease-film) both; }
+.site-nav a { animation: hdr-in .9s var(--ease-film) both; }
+.site-nav a:nth-child(1) { animation-delay: .12s; } .site-nav a:nth-child(2) { animation-delay: .19s; }
+.site-nav a:nth-child(3) { animation-delay: .26s; } .site-nav a:nth-child(4) { animation-delay: .33s; }
+.site-nav a:nth-child(5) { animation-delay: .40s; }
+.site-header__actions { animation: hdr-in .9s .46s var(--ease-film) both; }
+@keyframes hdr-in { from { opacity: 0; transform: translate3d(0, -12px, 0); filter: blur(6px); } }
+.site-nav a::after { transition: transform .55s var(--ease-film); }
+.site-header__signin { position: relative; transition: color .3s; }
+.site-header__signin::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: var(--lav); transform: scaleX(0); transform-origin: right; transition: transform .5s var(--ease-film); }
+.site-header__signin:hover::after { transform: scaleX(1); transform-origin: left; }
+
+/* ---- Buttons: sheen sweep + lift (lift rides on the magnetic offsets) ------- */
+.btn { position: relative; overflow: hidden; isolation: isolate; }
+.btn::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .55) 50%, transparent 70%); transform: translate3d(-120%, 0, 0); transition: transform .9s var(--ease-film); }
+.btn--line::after { background: linear-gradient(105deg, transparent 30%, rgba(201, 194, 255, .22) 50%, transparent 70%); }
+.btn:hover::after { transform: translate3d(120%, 0, 0); }
+.btn:hover { transform: translate3d(var(--mx), calc(var(--my) - 2px), 0); }
+.btn:active { transform: translate3d(var(--mx), var(--my), 0) scale(.985); transition-duration: .15s; }
+
+/* ---- Hero ---------------------------------------------------------------------- */
+.hero__kicker { animation-name: kicker-in; }
+@keyframes kicker-in { from { opacity: 0; letter-spacing: .5em; filter: blur(6px); } }
+.objective { transition: border-color .45s var(--ease-film), box-shadow .55s var(--ease-film), transform .55s var(--ease-film); }
+.objective:hover { border-color: rgba(201, 194, 255, .45); }
+.objective:focus-within { transform: translate3d(0, -2px, 0); box-shadow: 0 0 0 1px rgba(201, 194, 255, .55), 0 0 0 7px rgba(109, 92, 255, .18), 0 0 60px -6px rgba(139, 123, 255, .55), 0 40px 90px -40px rgba(0, 0, 0, .9); }
+.objective__go { transition: transform .35s var(--ease-film), box-shadow .35s var(--ease-film); }
+.objective__go:hover { box-shadow: 0 10px 30px -6px var(--glow-violet), 0 0 0 5px rgba(201, 194, 255, .18); }
+.chip { transition: border-color .35s, background .35s, box-shadow .45s var(--ease-film), transform .45s var(--ease-film); }
+.chip:active { transform: translateY(0) scale(.97); transition-duration: .12s; }
+.chip i { transition: color .3s, transform .45s var(--ease-film); }
+.chip:hover i { transform: translateX(1px); }
+
+/* ---- Scene 2 · Quiet control: blur-to-sharp + scale settle ---------------------- */
+.strip__l1 { filter: blur(calc((1 - var(--r)) * 12px)); }
+.strip__l2 { filter: blur(calc((1 - var(--r)) * 12px)); }
+.strip__list li { transform: translate3d(0, calc((1 - var(--k)) * 22px), 0) scale(calc(.975 + var(--k) * .025)); transform-origin: 0 0; }
+.strip__list p { transition: color .4s; }
+.strip__list li:hover p { color: var(--white); }
+
+/* ---- Scene 3 · Radar scan ------------------------------------------------------- */
+.scan__form { transition: border-color .4s var(--ease-film), box-shadow .5s var(--ease-film), transform .5s var(--ease-film); }
+.scan__form:hover { border-color: rgba(201, 194, 255, .5); }
+.scan__form:focus-within { transform: translate3d(0, -2px, 0); }
+.radar__blip { transition: box-shadow .4s; }
+.radar__core { animation: core-pulse 3.2s ease-in-out infinite; }
+@keyframes core-pulse { 0%, 100% { box-shadow: 0 0 24px rgba(139, 123, 255, .5); } 50% { box-shadow: 0 0 42px rgba(139, 123, 255, .85); } }
+
+/* ---- Scene 4 · Network: node ignition + hover pulse ------------------------------ */
+.node__dot { transition: transform .5s var(--ease-film), box-shadow .5s var(--ease-film); }
+.node__text strong { transition: color .3s, text-shadow .4s; }
+.constellation__nodes li:hover .node__dot { transform: scale(1.35); box-shadow: 0 0 0 8px rgba(109, 92, 255, .22), 0 0 34px 8px rgba(139, 123, 255, .9); }
+.constellation__nodes li:hover .node__text strong { color: var(--lav); text-shadow: 0 0 18px rgba(201, 194, 255, .6); }
+.constellation__hub { transition: box-shadow .6s var(--ease-film); }
+
+/* ---- Scene 5 · Interlude: caption reveal ------------------------------------------ */
+.interlude__caption { transform: translate3d(0, calc((1 - var(--e)) * 26px), 0); filter: blur(calc((1 - var(--e)) * 8px)); }
+
+/* ---- Scene 6 · How: rail beam tip + row highlight pulse ---------------------------- */
+.steps::after { box-shadow: 0 0 14px rgba(139, 123, 255, .9), 0 0 30px rgba(201, 194, 255, .35); }
+.room__row { transform: translate3d(calc((1 - var(--k)) * 18px), 0, 0); }
+.room__row:last-child { box-shadow: inset 2px 0 0 rgba(201, 194, 255, calc(var(--k) * .8)); }
+.step h3, .step p { transition: color .3s; }
+
+/* ---- Scene 7 · Pricing: fluid tier light ------------------------------------------ */
+.plan::after { transition: opacity .65s var(--ease-film); }
+.plan { transition: opacity .55s var(--ease-film); }
+.plan .btn { transition: transform .5s var(--ease-film), box-shadow .4s var(--ease-film), background-color .3s, color .3s; }
+.plan:hover .btn--line { background-color: rgba(201, 194, 255, .1); box-shadow: inset 0 0 0 1px rgba(201, 194, 255, .6); }
+
+/* ---- Scene 8 · Questions: rise + hairline draw + hover accent --------------------- */
+.qa > div { position: relative; border-top-color: transparent; transform: translate3d(0, calc((1 - var(--k)) * 18px), 0); transition: background-color .45s var(--ease-film); }
+.qa > div::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: linear-gradient(90deg, rgba(201, 194, 255, .55), var(--line) 60%); transform: scaleX(var(--k)); transform-origin: left; }
+.qa > div:last-child { border-bottom-color: var(--line); }
+.qa dt, .qa dd { transition: color .35s, transform .5s var(--ease-film); }
+.qa > div:hover { background: linear-gradient(90deg, rgba(109, 92, 255, .07), transparent 80%); }
+.qa > div:hover dt { color: var(--lav); transform: translate3d(6px, 0, 0); }
+.qa > div:hover dd { color: var(--white); }
+
+/* ---- Scene 9 · Finale: blur-to-sharp staggered rise + CTA ------------------------- */
+.finale__title span { filter: blur(calc((1 - var(--r)) * 12px)); }
+.finale__title em { filter: blur(calc((1 - var(--k)) * 12px)); }
+.finale__light { transition: none; }
+
+/* ---- Footer: wordmark out of blur, columns stagger, illumination swell ------------- */
+.wordmark { filter: blur(calc((1 - var(--r)) * 14px)); transform: translate3d(0, calc((1 - var(--r)) * 40px), 0); }
+.site-footer::after { opacity: calc(.25 + var(--wm, 0) * .75); transform: scaleY(calc(.6 + var(--wm, 0) * .4)); transform-origin: 50% 100%; }
+.site-footer__cols { --r: 1; }
+.site-footer__cols > * { --k: clamp(0, calc(var(--r) * 1.6 - var(--i, 0) * .16), 1); opacity: var(--k); transform: translate3d(0, calc((1 - var(--k)) * 22px), 0); }
+.site-footer__cols > *:nth-child(2) { --i: 1; } .site-footer__cols > *:nth-child(3) { --i: 2; } .site-footer__cols > *:nth-child(4) { --i: 3; }
+.site-footer nav a { transition: color .3s, transform .45s var(--ease-film); }
+.site-footer nav a:hover { transform: translate3d(4px, 0, 0); }
+
+/* ---- Reduced motion: keep everything finished and still --------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .radar__core { animation: none !important; }
+  .btn:hover, .objective:focus-within { transform: none; }
+}
+
+
+
+/* ==========================================================================
+   FINAL · Scene 4 upgraded: interactive luxury constellation
+   Precision geometry (graduated telemetry ring, counter-rotating arcs, inner
+   hairlines, obsidian hub with specular rim). Nodes are buttons: hover or
+   focus shows a role, click or tap pins it, the hub (or the pinned node
+   again) resets. State lives in data-active / data-pinned on the figure.
+   ========================================================================== */
+.constellation { isolation: isolate; }
+.constellation__telemetry {
+  position: absolute; inset: -7%; border-radius: 50%; pointer-events: none; opacity: calc(var(--r) * .85);
+  background:
+    repeating-conic-gradient(rgba(201, 194, 255, .55) 0 .35deg, transparent .35deg 3deg),
+    repeating-conic-gradient(rgba(201, 194, 255, .9) 0 .5deg, transparent .5deg 15deg);
+  -webkit-mask: radial-gradient(circle closest-side, transparent 0 95.2%, #000 95.6% 97.4%, transparent 97.8% 98.2%, #000 98.6% 99.2%, transparent 99.6%);
+          mask: radial-gradient(circle closest-side, transparent 0 95.2%, #000 95.6% 97.4%, transparent 97.8% 98.2%, #000 98.6% 99.2%, transparent 99.6%);
+  transform: rotate(calc(var(--p) * 24deg));
+}
+.constellation__arc, .constellation__arc--rev { position: absolute; border-radius: 50%; pointer-events: none; opacity: var(--r); }
+.constellation__arc { inset: -3.5%; background: conic-gradient(from 0deg, transparent 0 62%, rgba(139, 123, 255, .0) 62%, rgba(170, 160, 255, .55) 84%, rgba(235, 232, 255, .95) 90%, transparent 90.5%); -webkit-mask: radial-gradient(circle closest-side, transparent 98.6%, #000 99%); mask: radial-gradient(circle closest-side, transparent 98.6%, #000 99%); animation: arc-spin 22s linear infinite; filter: drop-shadow(0 0 6px rgba(170, 160, 255, .6)); }
+.constellation__arc--rev { inset: 8%; background: conic-gradient(from 180deg, transparent 0 70%, rgba(143, 180, 255, .45) 86%, rgba(235, 232, 255, .8) 90%, transparent 90.5%); -webkit-mask: radial-gradient(circle closest-side, transparent 98.8%, #000 99.2%); mask: radial-gradient(circle closest-side, transparent 98.8%, #000 99.2%); animation: arc-spin 30s linear infinite reverse; }
+@keyframes arc-spin { to { transform: rotate(360deg); } }
+.constellation__inner { fill: none; stroke: rgba(201, 194, 255, .14); stroke-width: .18; opacity: var(--r); }
+.constellation__inner--2 { stroke: rgba(201, 194, 255, .09); stroke-dasharray: .6 .9; }
+.constellation__orbit { stroke: rgba(201, 194, 255, .26); }
+
+/* hub: obsidian glass with a specular rim */
+.constellation__hub {
+  padding: 0; border: 0; cursor: pointer; color: var(--white); width: 31%;
+  background:
+    radial-gradient(ellipse 70% 40% at 50% 8%, rgba(255, 255, 255, .16), transparent 70%),
+    radial-gradient(circle at 50% 34%, #1E2266 0, #0B0E28 58%, #04060D 100%);
+  box-shadow:
+    0 0 0 1px rgba(214, 210, 255, .42),
+    inset 0 1px 0 rgba(255, 255, 255, .38),
+    inset 0 -14px 30px rgba(0, 0, 0, .55),
+    0 0 0 10px rgba(109, 92, 255, .06),
+    0 0 0 11px rgba(201, 194, 255, .12),
+    0 0 90px rgba(109, 92, 255, .5);
+  transition: box-shadow .6s var(--ease-film);
+  overflow: hidden;
+}
+.constellation__hub::before { content: ""; position: absolute; inset: 7%; border-radius: 50%; border: 1px solid rgba(201, 194, 255, .16); pointer-events: none; }
+.constellation__hub::after { content: ""; position: absolute; left: 18%; right: 18%; top: 3%; height: 30%; border-radius: 50%; background: radial-gradient(ellipse at 50% 0, rgba(255, 255, 255, .22), transparent 70%); pointer-events: none; }
+.hub__view { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; gap: 7px; padding: 0 12%; transition: opacity .5s var(--ease-film), transform .6s var(--ease-film), filter .5s var(--ease-film); }
+.hub__view--role { opacity: 0; transform: scale(.94); filter: blur(6px); }
+.constellation.is-role .hub__view--idle { opacity: 0; transform: scale(1.06); filter: blur(6px); }
+.constellation.is-role .hub__view--role { opacity: 1; transform: none; filter: none; }
+.constellation.is-role .constellation__hub { box-shadow: 0 0 0 1px rgba(224, 220, 255, .7), inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -14px 30px rgba(0, 0, 0, .55), 0 0 0 10px rgba(109, 92, 255, .1), 0 0 0 11px rgba(201, 194, 255, .22), 0 0 110px rgba(139, 123, 255, .7); }
+.hub__kicker { font: 500 9px/1 var(--font-ui); letter-spacing: .26em; text-transform: uppercase; color: var(--lav); }
+.hub__role { font: 400 clamp(17px, 1.6vw, 23px)/1.05 var(--font-display); color: var(--white); }
+.hub__desc { font: 400 11.5px/1.35 var(--font-ui); color: var(--muted); max-width: 15em; text-wrap: balance; }
+
+/* spokes: active one lights up, the rest step back */
+.constellation__line { transition: stroke .45s var(--ease-film), opacity .45s var(--ease-film), stroke-width .45s; }
+.constellation[data-active] .constellation__line { opacity: .32; }
+.constellation[data-active="0"] .constellation__line[data-i="0"], .constellation[data-active="1"] .constellation__line[data-i="1"], .constellation[data-active="2"] .constellation__line[data-i="2"],
+.constellation[data-active="3"] .constellation__line[data-i="3"], .constellation[data-active="4"] .constellation__line[data-i="4"], .constellation[data-active="5"] .constellation__line[data-i="5"] { opacity: 1; stroke: #EDEBFF; stroke-width: .42; filter: drop-shadow(0 0 3px rgba(201, 194, 255, .9)); }
+.constellation__pulse { stroke: #fff; stroke-width: .9; stroke-linecap: round; stroke-dasharray: 7 93; stroke-dashoffset: 7; opacity: 0; filter: drop-shadow(0 0 2px #C9C2FF); }
+.constellation[data-active="0"] .constellation__pulse[data-i="0"], .constellation[data-active="1"] .constellation__pulse[data-i="1"], .constellation[data-active="2"] .constellation__pulse[data-i="2"],
+.constellation[data-active="3"] .constellation__pulse[data-i="3"], .constellation[data-active="4"] .constellation__pulse[data-i="4"], .constellation[data-active="5"] .constellation__pulse[data-i="5"] { opacity: 1; animation: spoke-pulse 1.5s linear infinite; }
+@keyframes spoke-pulse { from { stroke-dashoffset: 7; } to { stroke-dashoffset: 100; } }
+
+/* node buttons */
+.node__btn { position: absolute; left: 0; top: 0; width: 0; height: 0; padding: 0; border: 0; background: none; color: inherit; text-align: inherit; cursor: pointer; }
+.node__btn:focus-visible { outline: none; }
+.node__btn:focus-visible .node__dot { outline: 2px solid var(--lav); outline-offset: 6px; }
+.node__btn .node__dot { transition: transform .45s var(--ease-film), box-shadow .45s var(--ease-film), background-color .3s; }
+.node__text strong { transition: color .3s, text-shadow .4s; }
+.node__text { transition: opacity .4s; }
+.constellation[data-active] .node__btn { }
+.constellation[data-active] .node:not(.is-on) .node__text { opacity: .55; }
+.node.is-on .node__dot { transform: scale(1.4); background: #fff; box-shadow: 0 0 0 7px rgba(139, 123, 255, .28), 0 0 0 8px rgba(224, 220, 255, .5), 0 0 36px 10px rgba(160, 145, 255, .95); }
+.node.is-on .node__text strong { color: var(--lav); text-shadow: 0 0 18px rgba(201, 194, 255, .7); }
+.node.is-pinned .node__dot::before { content: ""; position: absolute; inset: -13px; border-radius: 50%; border: 1px solid rgba(235, 232, 255, .85); }
+.constellation__hint { position: absolute; left: 50%; bottom: -6%; transform: translateX(-50%); white-space: nowrap; opacity: calc(var(--r) * .9); transition: opacity .4s; }
+.constellation.is-role .constellation__hint, .constellation[data-pinned] .constellation__hint { opacity: 0; }
+.constellation__readout { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .constellation__arc, .constellation__arc--rev { animation: none !important; }
+  .constellation__pulse { animation: none !important; stroke-dasharray: none; opacity: 0 !important; }
+}
+
+/* mobile: tappable role cards + compact live readout */
+@media (max-width: 760px) {
+  .constellation__telemetry, .constellation__arc { display: none; }
+  .constellation__hint { display: none; }
+  .constellation__nodes { gap: 12px !important; }
+  .node { padding: 0 !important; }
+  .node__btn { position: relative; left: auto; top: auto; width: 100%; height: 100%; display: block; text-align: left; padding: 14px 12px 14px 30px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(180deg, rgba(14, 18, 40, .8), rgba(6, 9, 20, .8)); transition: border-color .35s, background-color .35s, box-shadow .45s var(--ease-film); }
+  .node__btn .node__dot { left: 13px !important; top: 19px !important; }
+  .node.is-on .node__btn { border-color: rgba(201, 194, 255, .7); box-shadow: 0 0 0 1px rgba(201, 194, 255, .25), 0 16px 40px -20px rgba(139, 123, 255, .9); }
+  .constellation[data-active] .node:not(.is-on) .node__text { opacity: .7; }
+  .constellation__readout { display: grid; gap: 6px; margin-top: 14px; padding: 18px 18px 16px; border: 1px solid rgba(201, 194, 255, .3); border-radius: 16px; text-align: left; background: radial-gradient(ellipse 80% 120% at 0% 0%, rgba(109, 92, 255, .22), transparent 70%), linear-gradient(180deg, rgba(14, 19, 54, .9), rgba(7, 10, 28, .92)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12); }
+  .constellation__readout .hub__role { font-size: 24px; }
+  .constellation__readout .hub__desc { font-size: 13.5px; max-width: none; }
+  .constellation__readout .hub__role, .constellation__readout .hub__desc { transition: opacity .3s; }
+}
+
+/* label fixes: keep role text clear of the telemetry ring; give desktop node buttons a real hit area */
+.constellation { margin-bottom: 84px; }
+.node:not(.node--up) .node__text { top: 34px; }
+.node__btn::before { content: ""; position: absolute; left: -95px; top: -22px; width: 190px; height: 118px; }
+.node--up .node__btn::before { top: -96px; }
+@media (max-width: 760px) { .node__btn::before { display: none; } .constellation { margin-bottom: 0; } }
+
+/* bottom node: label goes above its dot, inside the ring, clear of the telemetry */
+.node:not(.node--up):not(.node--left):not(.node--right) .node__text { top: auto; bottom: 26px; }
+.node:not(.node--up):not(.node--left):not(.node--right) .node__btn::before { top: -96px; }
+.constellation__hint { bottom: -9%; }
+
+/* AA-10 polish: hub text fits inside the circle for all six roles (desktop constellation).
+   Selectors carry .constellation__hub to outrank the older .constellation__hub span rule. */
+@media (min-width: 761px) {
+  .constellation__hub { width: 34%; }
+  .constellation__hub .hub__view { padding: 0 8%; gap: 6px; align-content: center; }
+  .constellation__hub .hub__view > span { max-width: none; }
+  .constellation__hub .hub__kicker { font-size: 8.5px; line-height: 1; letter-spacing: .22em; }
+  .constellation__hub .hub__role { font: 400 18px/1.1 var(--font-display); white-space: nowrap; }
+  .constellation__hub .hub__desc { font: 400 11px/1.35 var(--font-ui); max-width: 15em; }
+  .constellation__hub .hub__view--idle > span { font: 300 22px/1.06 var(--font-display); }
+}
+
+/* AA-10 polish: clearance between the top node number and the outer telemetry tick ring */
+@media (min-width: 761px) {
+  .constellation__telemetry { inset: -8.5%; }
+  .node--up:not(.node--left):not(.node--right) .node__text { bottom: 10px; }
 }
